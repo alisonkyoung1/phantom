@@ -226,7 +226,7 @@ subroutine getintenerg_opdep(Teqi, rhoi, ueqi)
  if (rhoi > optable(nx,1,1) .or. rhoi < optable(1,1,1)) then
     call warning('getintenerg_opdep','rhoi out of range',var='rhoi',val=rhoi)
  elseif (Teqi > optable(1,ny,2) .or. Teqi < optable(1,1,2)) then
-    call warning('getintenerg_opdep','Ti out of range',var='Ti',val=Teqi)
+    call warning('getintenerg_opdep','T out of range',var='T',val=Teqi)
  endif
 
  ! interpolate through optable to obtain equilibrium internal energy
