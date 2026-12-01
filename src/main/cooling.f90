@@ -265,6 +265,7 @@ subroutine read_options_cooling(db,nerr)
     call read_options_cooling_gammie_PL(db,nerr)
  case(9)
     call read_options_cooling_radapprox(db,nerr)
+    print *, "read radapprox options"
  case default
     call read_options_cooling_solver(db,nerr)
  end select

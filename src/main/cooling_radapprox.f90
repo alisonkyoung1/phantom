@@ -54,8 +54,11 @@ subroutine init_star()
     enddo
     isink_star = imin
  endif
- if (isink_star > 0)  print *, "Using sink no. ", isink_star,&
+ if (isink_star > 0) then
+     print *, "Using sink no. ", isink_star,&
       "at (xyz)",xyzmh_ptmass(1:3,isink_star)!"as illuminating star."
+     print *, "Lstar=", Lstar
+ endif   
 end subroutine init_star
 
 subroutine radcool_evolve_ui(ui,dt,i,Tfloor,h,uout)
@@ -249,7 +252,7 @@ end subroutine write_options_cooling_radapprox
 
 subroutine read_options_cooling_radapprox(db,nerr)
  use io,              only:fatal
- use eos_stamatellos, only:eos_file
+ use eos_stamatellos, only:eos_file,doFLD
  use infile_utils,    only:inopts,read_inopt
  type(inopts), intent(inout) :: db(:)
  integer,      intent(inout) :: nerr
@@ -260,6 +263,11 @@ subroutine read_options_cooling_radapprox(db,nerr)
  call read_inopt(ieosread,'ieos',db,errcount=nerr,min=1,default=24)
  call read_inopt(od_method,'od_method',db,errcount=nerr,min=1,max=4,default=4)
  call read_inopt(FLD_opt,'do FLD',db,errcount=nerr,min=0,max=1,default=1)
+ if (FLD_opt == 0) then
+   doFLD = .false.
+ elseif (FLD_opt == 1) then
+   doFLD = .true.
+ endif
 
  if (ieosread /= 24) call fatal('ieosread','For icooling=9, you need ieos=24')
 
