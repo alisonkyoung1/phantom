@@ -1881,7 +1881,7 @@ subroutine calc_lambda_cell(cell,listneigh,nneigh,xyzh,vxyzu,iphase,gradh,lambda
           u_cgs = vxyzu(4,j)*unit_ergg
           rho_cgs = rhoj*unit_density
           call getopac_opdep(u_cgs,rho_cgs,&
-                 kappaBarj,kappaPartj,Tj,gmwj)
+                 kappaBarj,kappaPartj,Tj,gmwj) ! to obtain Tj
           uradi = uradi + get_radconst_code()*(Tj**4.0d0)*wkerni*pmassj/rhoj
 
           ! calculate components of gradient

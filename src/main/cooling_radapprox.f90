@@ -54,11 +54,11 @@ subroutine init_star()
     enddo
     isink_star = imin
  endif
- if (isink_star > 0) then
-     print *, "Using sink no. ", isink_star,&
-      "at (xyz)",xyzmh_ptmass(1:3,isink_star)!"as illuminating star."
-     print *, "Lstar=", Lstar
- endif   
+ if (isink_star > 0)  then
+   print *, "Using sink no. ", isink_star,&
+      "at (xyz)",xyzmh_ptmass(1:3,isink_star)!"as illuminating star: Lstar=", Lstar
+ endif
+
 end subroutine init_star
 
 subroutine radcool_evolve_ui(ui,dt,i,Tfloor,h,uout)
@@ -230,7 +230,9 @@ subroutine radcool_update_du(i,xi,yi,zi,rhoi,ui,duhydro,Tfloor)
  endif
 
  ttherm_store(i) = tthermi
-
+ ! write to file to check
+ !OMP ATOMIC
+  write (876,'(8E15.7)') rhoi_cgs,Ti,Teqi,ueqi,ui,dudti_rad,du_FLDi,duhydro
  if (isnan(tthermi) .or. isnan(ueqi)) then
     call warning("In Stamatellos cooling","energ=NaN or 0. ui=",val=ui)
  endif

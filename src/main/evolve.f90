@@ -183,6 +183,7 @@ subroutine evol_prestep(time,dtmax,dt,t1,tcpu1,nactive,inject_flag_present)
  logical,         intent(in)    :: inject_flag_present
  real(kind=4) :: twallperdump
  integer :: npart_old,nalive,istepHII
+ character(len=25) :: fldfile
  !
  ! injection of new particles into simulation
  !
@@ -249,6 +250,11 @@ subroutine evol_prestep(time,dtmax,dt,t1,tcpu1,nactive,inject_flag_present)
 
  call get_timings(t1,tcpu1)
 
+ !alison Tests
+ write(fldfile,'(F8.5,"_fldinfo.dat")') log(time)
+ open(unit=876,file=trim(fldfile),status='replace')
+ write(876,'(8A15)') "rho_cgs","Ti","Teqi","ueqi","ui","dudti_rad","du_FLDi","duhydro"
+
 end subroutine evol_prestep
 
 !----------------------------------------------------------------
@@ -282,7 +288,7 @@ subroutine evol_poststep(infile,logfile,evfile,dumpfile,time,t1,tcpu1,dt,dtmax,n
  logical      :: at_dump_time,iexist
 
  abortrun =.false.
-
+ close(876)
  !--timings for step call
  call get_timings(t2,tcpu2)
  call increment_timer(itimer_step,t2-t1,tcpu2-tcpu1)

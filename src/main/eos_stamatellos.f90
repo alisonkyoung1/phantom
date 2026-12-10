@@ -150,8 +150,10 @@ subroutine getopac_opdep(ui,rhoi,kappaBar,kappaPart,Ti,gmwi)
  ! check values are in range of tables
  if (rhoi > optable(nx,1,1) ) then
     call warning('getopac_opdep','rhoi above range of EOS table.',var='rhoi',val=rhoi)
+    write (*,'("min:",E10.3,"max:",E10.3)') optable(nx,1,1), optable(1,1,1)
  elseif  (rhoi < rhomin) then
     call warning('getopac_opdep','rhoi below range of EOS table.',var='rhoi',val=rhoi)
+    write (*,'("min:",E10.3,"max:",E10.3)') optable(nx,1,1), optable(1,1,1)
  elseif (ui > optable(1,ny,3) .or. ui < umin) then
     call warning('getopac_opdep','ui out of range',var='ui',val=ui)
  endif
@@ -225,6 +227,7 @@ subroutine getintenerg_opdep(Teqi, rhoi, ueqi)
 
  if (rhoi > optable(nx,1,1) .or. rhoi < optable(1,1,1)) then
     call warning('getintenerg_opdep','rhoi out of range',var='rhoi',val=rhoi)
+    write (*,'("min:",E10.3,"max:",E10.3)') optable(nx,1,1), optable(1,1,1)
  elseif (Teqi > optable(1,ny,2) .or. Teqi < optable(1,1,2)) then
     call warning('getintenerg_opdep','T out of range',var='T',val=Teqi)
  endif
@@ -298,7 +301,7 @@ subroutine get_k_fld(rhoi,eni,i,ki,Ti)
     call getopac_opdep(eni_ergg,rhoi_g,kappaBar,kappaPart,Ti,gmwi)
     ki = 16.0*steboltz *lambda_FLD(i)*Ti**3 /rhoi/kappaPart
     ! convert to code units
-    ki = ki/(unit_energ/udist/utime)
+    ki = ki/(unit_energ/udist/utime)                                           
 
     if (isnan(ki)) then
        print *, "WARNING k isnan, lambda_FLDi,Ti,rhoi,kappaPart", &
